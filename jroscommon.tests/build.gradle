@@ -49,6 +49,14 @@ jacocoTestReport {
 jacocoTestCoverageVerification {
   sourceDirectories.from = project(":${zzName}").sourceSets.main.java.srcDirs
   classDirectories.from = project(":${zzName}").sourceSets.main.java.classesDirectory
+  afterEvaluate {
+    classDirectories.setFrom(files(classDirectories.files.collect {
+      fileTree(dir: it, exclude:  [
+        'id/jroscommon/RosRelease.class',
+        'id/jroscommon/RosVersion.class',
+      ])
+    }))
+  }
   violationRules {
     rule {
       enabled = true

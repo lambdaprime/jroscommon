@@ -29,6 +29,10 @@ public record RosName(String name) {
         if (name.isBlank()) throw new IllegalArgumentException("ROS name cannot be empty or blank");
     }
 
+    public RosName(String... name) {
+        this(String.join("/", name));
+    }
+
     /**
      * @return path represents list of ROS namespace parts + ROS name (where ROS name is the last
      *     element of the path)
@@ -70,6 +74,8 @@ public record RosName(String name) {
     }
 
     /**
+     * ROS name in form "<PACKAGE>/<RESOURCE>"
+     *
      * @see <a href="https://wiki.ros.org/Names#Package_Resource_Names">ROS Package Resource
      *     Names</a>
      */
