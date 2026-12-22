@@ -17,16 +17,20 @@
  */
 package id.jroscommon;
 
-import static id.jroscommon.RosVersion.*;
+import static id.jroscommon.RosVersion.ANY;
+import static id.jroscommon.RosVersion.ROS1;
+import static id.jroscommon.RosVersion.ROS2;
 
 /**
  * @author lambdaprime intid@protonmail.com
  */
 public enum RosRelease {
+    UNKNOWN(ANY),
     ROS1_MELODIC(ROS1),
     ROS1_NOETIC(ROS1),
     ROS2_HUMBLE(ROS2),
-    ROS2_JAZZY(ROS2);
+    ROS2_JAZZY(ROS2),
+    ROS2_LYRICAL(ROS2);
 
     private RosVersion version;
 
@@ -36,5 +40,16 @@ public enum RosRelease {
 
     public RosVersion getVersion() {
         return version;
+    }
+
+    public static RosRelease fromEnv() {
+        return switch (System.getenv().getOrDefault("ROS_DISTRO", "").toLowerCase()) {
+            case "melodic" -> ROS1_MELODIC;
+            case "noetic" -> ROS1_NOETIC;
+            case "humble" -> ROS2_HUMBLE;
+            case "jazzy" -> ROS2_JAZZY;
+            case "lyrical" -> ROS2_LYRICAL;
+            default -> UNKNOWN;
+        };
     }
 }

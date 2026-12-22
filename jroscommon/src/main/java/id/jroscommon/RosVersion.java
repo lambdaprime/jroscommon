@@ -21,6 +21,7 @@ package id.jroscommon;
  * @author lambdaprime intid@protonmail.com
  */
 public enum RosVersion {
+    ANY,
     ROS1,
     ROS2
 }
